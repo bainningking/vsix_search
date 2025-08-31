@@ -1,0 +1,887 @@
+[
+  {
+    "version": "1.103.2",
+    "commit": "6f17636121051a53c88d3e605c491d22af2ba755",
+    "published_at": "2025-08-21T19:02:49Z"
+  },
+  {
+    "version": "1.103.1",
+    "commit": "e3550cfac4b63ca4eafca7b601f0d2885817fd1f",
+    "published_at": "2025-08-13T18:50:02Z"
+  },
+  {
+    "version": "1.103.0",
+    "commit": "e3550cfac4b63ca4eafca7b601f0d2885817fd1f",
+    "published_at": "2025-08-07T17:46:54Z"
+  },
+  {
+    "version": "1.102.3",
+    "commit": "488a1f239235055e34e673291fb8d8c810886f81",
+    "published_at": "2025-07-29T16:28:12Z"
+  },
+  {
+    "version": "1.102.2",
+    "commit": "c306e94f98122556ca081f527b466015e1bc37b0",
+    "published_at": "2025-07-23T17:03:11Z"
+  },
+  {
+    "version": "1.102.1",
+    "commit": "7adae6a56e34cb64d08899664b814cf620465925",
+    "published_at": "2025-07-16T14:35:14Z"
+  },
+  {
+    "version": "1.102.0",
+    "commit": "cb0c47c0cfaad0757385834bd89d410c78a856c0",
+    "published_at": "2025-07-10T18:23:53Z"
+  },
+  {
+    "version": "1.101.2",
+    "commit": "2901c5ac6db8a986a5666c3af51ff804d05af0d4",
+    "published_at": "2025-06-25T17:50:22Z"
+  },
+  {
+    "version": "1.101.1",
+    "commit": "18e3a1ec544e6907be1e944a94c496e302073435",
+    "published_at": "2025-06-19T17:08:49Z"
+  },
+  {
+    "version": "1.101.0",
+    "commit": "dfaf44141ea9deb3b4096f7cd6d24e00c147a4b1",
+    "published_at": "2025-06-12T17:23:31Z"
+  },
+  {
+    "version": "1.100.3",
+    "commit": "258e40fedc6cb8edf399a463ce3a9d32e7e1f6f3",
+    "published_at": "2025-06-03T16:59:01Z"
+  },
+  {
+    "version": "1.100.2",
+    "commit": "848b80aeb52026648a8ff9f7c45a9b0a80641e2e",
+    "published_at": "2025-05-15T17:18:45Z"
+  },
+  {
+    "version": "1.100.1",
+    "commit": "91fa95bccb027ece6a968589bb1d662fa9c8e170",
+    "published_at": "2025-05-13T17:25:47Z"
+  },
+  {
+    "version": "1.100.0",
+    "commit": "19e0f9e681ecb8e5c09d8784acaa601316ca4571",
+    "published_at": "2025-05-08T17:15:28Z"
+  },
+  {
+    "version": "1.99.3",
+    "commit": "17baf841131aa23349f217ca7c570c76ee87b957",
+    "published_at": "2025-04-16T17:33:22Z"
+  },
+  {
+    "version": "1.99.2",
+    "commit": "4949701c880d4bdb949e3c0e6b400288da7f474b",
+    "published_at": "2025-04-10T16:46:21Z"
+  },
+  {
+    "version": "1.99.1",
+    "commit": "7c6fdfb0b8f2f675eb0b47f3d95eeca78962565b",
+    "published_at": "2025-04-08T17:09:11Z"
+  },
+  {
+    "version": "1.99.0",
+    "commit": "4437686ffebaf200fa4a6e6e67f735f3edf24ada",
+    "published_at": "2025-04-04T07:18:41Z"
+  },
+  {
+    "version": "1.98.2",
+    "commit": "ddc367ed5c8936efe395cffeec279b04ffd7db78",
+    "published_at": "2025-03-13T16:47:44Z"
+  },
+  {
+    "version": "1.98.1",
+    "commit": "2fc07b811f760549dab9be9d2bedd06c51dfcb9a",
+    "published_at": "2025-03-10T20:15:42Z"
+  },
+  {
+    "version": "1.98.0",
+    "commit": "6609ac3d66f4eade5cf376d1cb76f13985724bcb",
+    "published_at": "2025-03-05T17:44:15Z"
+  },
+  {
+    "version": "1.97.2",
+    "commit": "e54c774e0add60467559eb0d1e229c6452cf8447",
+    "published_at": "2025-02-13T18:04:51Z"
+  },
+  {
+    "version": "1.97.1",
+    "commit": "e249dada235c2083c83813bd65b7f4707fb97b76",
+    "published_at": "2025-02-11T18:09:59Z"
+  },
+  {
+    "version": "1.97.0",
+    "commit": "33fc5a94a3f99ebe7087e8fe79fbe1d37a251016",
+    "published_at": "2025-02-06T16:57:06Z"
+  },
+  {
+    "version": "1.96.4",
+    "commit": "cd4ee3b1c348a13bafd8f9ad8060705f6d4b9cba",
+    "published_at": "2025-01-16T23:26:14Z"
+  },
+  {
+    "version": "1.96.3",
+    "commit": "91fbdddc47bc9c09064bf7acf133d22631cbf083",
+    "published_at": "2025-01-13T14:09:12Z"
+  },
+  {
+    "version": "1.96.2",
+    "commit": "fabdb6a30b49f79a7aba0f2ad9df9b399473380f",
+    "published_at": "2024-12-19T19:04:30Z"
+  },
+  {
+    "version": "1.96.1",
+    "commit": "42b266171e51a016313f47d0c48aca9295b9cbb2",
+    "published_at": "2024-12-18T17:41:53Z"
+  },
+  {
+    "version": "1.96.0",
+    "commit": "138f619c86f1199955d53b4166bef66ef252935c",
+    "published_at": "2024-12-11T19:13:33Z"
+  },
+  {
+    "version": "1.95.3",
+    "commit": "f1a4fb101478ce6ec82fe9627c43efbf9e98c813",
+    "published_at": "2024-11-14T22:20:37Z"
+  },
+  {
+    "version": "1.95.2",
+    "commit": "e8653663e8840adaf45af01eab5c627a5af81807",
+    "published_at": "2024-11-07T23:10:05Z"
+  },
+  {
+    "version": "1.95.1",
+    "commit": "65edc4939843c90c34d61f4ce11704f09d3e5cb6",
+    "published_at": "2024-10-31T22:10:39Z"
+  },
+  {
+    "version": "1.95.0",
+    "commit": "912bb683695358a54ae0c670461738984cbb5b95",
+    "published_at": "2024-10-29T17:15:45Z"
+  },
+  {
+    "version": "1.94.2",
+    "commit": "384ff7382de624fb94dbaf6da11977bba1ecd427",
+    "published_at": "2024-10-10T14:29:41Z"
+  },
+  {
+    "version": "1.94.1",
+    "commit": "acb2ed666e6254b03ec48e3e7c0b78960ce4350d",
+    "published_at": "2024-10-08T17:30:36Z"
+  },
+  {
+    "version": "1.94.0",
+    "commit": "d78a74bcdfad14d5d3b1b782f87255d802b57511",
+    "published_at": "2024-10-03T17:02:27Z"
+  },
+  {
+    "version": "1.93.1",
+    "commit": "38c31bc77e0dd6ae88a4e9cc93428cc27a56ba40",
+    "published_at": "2024-09-12T17:09:57Z"
+  },
+  {
+    "version": "1.93.0",
+    "commit": "4849ca9bdf9666755eb463db297b69e5385090e3",
+    "published_at": "2024-09-05T17:09:47Z"
+  },
+  {
+    "version": "1.92.2",
+    "commit": "fee1edb8d6d72a0ddff41e5f71a671c23ed924b9",
+    "published_at": "2024-08-15T17:44:40Z"
+  },
+  {
+    "version": "1.92.1",
+    "commit": "eaa41d57266683296de7d118f574d0c2652e1fc4",
+    "published_at": "2024-08-08T16:22:05Z"
+  },
+  {
+    "version": "1.92.0",
+    "commit": "b1c0a14de1414fcdaa400695b4db1c0799bc3124",
+    "published_at": "2024-08-01T17:05:58Z"
+  },
+  {
+    "version": "1.91.1",
+    "commit": "f1e16e1e6214d7c44d078b1f0607b2388f29d729",
+    "published_at": "2024-07-11T13:39:39Z"
+  },
+  {
+    "version": "1.91.0",
+    "commit": "ea1445cc7016315d0f5728f8e8b12a45dc0a7286",
+    "published_at": "2024-07-03T18:23:00Z"
+  },
+  {
+    "version": "1.90.2",
+    "commit": "5437499feb04f7a586f677b155b039bc2b3669eb",
+    "published_at": "2024-06-19T16:32:31Z"
+  },
+  {
+    "version": "1.90.1",
+    "commit": "611f9bfce64f25108829dd295f54a6894e87339d",
+    "published_at": "2024-06-13T17:27:10Z"
+  },
+  {
+    "version": "1.90.0",
+    "commit": "89de5a8d4d6205e5b11647eb6a74844ca23d2573",
+    "published_at": "2024-06-05T21:14:57Z"
+  },
+  {
+    "version": "1.89.1",
+    "commit": "dc96b837cf6bb4af9cd736aa3af08cf8279f7685",
+    "published_at": "2024-05-09T17:30:52Z"
+  },
+  {
+    "version": "1.89.0",
+    "commit": "b58957e67ee1e712cebf466b995adf4c5307b2bd",
+    "published_at": "2024-05-02T17:48:57Z"
+  },
+  {
+    "version": "1.88.1",
+    "commit": "e170252f762678dec6ca2cc69aba1570769a5d39",
+    "published_at": "2024-04-11T17:09:23Z"
+  },
+  {
+    "version": "1.88.0",
+    "commit": "5c3e652f63e798a5ac2f31ffd0d863669328dc4c",
+    "published_at": "2024-04-04T17:04:20Z"
+  },
+  {
+    "version": "1.87.2",
+    "commit": "863d2581ecda6849923a2118d93a088b0745d9d6",
+    "published_at": "2024-03-12T17:50:43Z"
+  },
+  {
+    "version": "1.87.1",
+    "commit": "1e790d77f81672c49be070e04474901747115651",
+    "published_at": "2024-03-07T18:28:15Z"
+  },
+  {
+    "version": "1.87.0",
+    "commit": "019f4d1419fbc8219a181fab7892ebccf7ee29a2",
+    "published_at": "2024-02-28T18:32:24Z"
+  },
+  {
+    "version": "1.86.2",
+    "commit": "903b1e9d8990623e3d7da1df3d33db3e42d80eda",
+    "published_at": "2024-02-15T13:50:04Z"
+  },
+  {
+    "version": "1.86.1",
+    "commit": "31c37ee8f63491495ac49e43b8544550fbae4533",
+    "published_at": "2024-02-08T13:42:40Z"
+  },
+  {
+    "version": "1.86.0",
+    "commit": "f5442d1f9fcdc7ce89a34c6e52a11ba44e47b423",
+    "published_at": "2024-02-01T13:22:53Z"
+  },
+  {
+    "version": "1.85.2",
+    "commit": "8b3775030ed1a69b13e4f4c628c612102e30a681",
+    "published_at": "2024-01-18T18:11:02Z"
+  },
+  {
+    "version": "1.84.2",
+    "commit": "1a5daa3a0231a0fbba4f14db7ec463cf99d7768e",
+    "published_at": "2024-01-03T19:27:54Z"
+  },
+  {
+    "version": "1.85.1",
+    "commit": "0ee08df0cf4527e40edc9aa28f4b5bd38bbff2b2",
+    "published_at": "2023-12-13T18:05:32Z"
+  },
+  {
+    "version": "1.85.0",
+    "commit": "af28b32d7e553898b2a91af498b1fb666fdebe0c",
+    "published_at": "2023-12-07T19:05:49Z"
+  },
+  {
+    "version": "1.84.1",
+    "commit": "2b35e1e6d88f1ce073683991d1eff5284a32690f",
+    "published_at": "2023-11-06T18:18:20Z"
+  },
+  {
+    "version": "1.84.0",
+    "commit": "d037ac076cee195194f93ce6fe2bdfe2969cc82d",
+    "published_at": "2023-11-01T18:06:29Z"
+  },
+  {
+    "version": "1.83.1",
+    "commit": "f1b07bd25dfad64b0167beb15359ae573aecd2cc",
+    "published_at": "2023-10-11T21:28:30Z"
+  },
+  {
+    "version": "1.83.0",
+    "commit": "e7e037083ff4455cf320e344325dacb480062c3c",
+    "published_at": "2023-10-04T18:15:27Z"
+  },
+  {
+    "version": "1.82.3",
+    "commit": "fdb98833154679dbaa7af67a5a29fe19e55c2b73",
+    "published_at": "2023-10-02T15:38:34Z"
+  },
+  {
+    "version": "1.82.2",
+    "commit": "abd2f3db4bdb28f9e95536dfa84d8479f1eb312d",
+    "published_at": "2023-09-18T06:17:02Z"
+  },
+  {
+    "version": "1.82.1",
+    "commit": "6509174151d557a81c9d0b5f8a5a1e9274db5585",
+    "published_at": "2023-09-12T17:14:14Z"
+  },
+  {
+    "version": "1.82.0",
+    "commit": "8b617bd08fd9e3fc94d14adb8d358b56e3f72314",
+    "published_at": "2023-09-07T18:40:12Z"
+  },
+  {
+    "version": "1.81.1",
+    "commit": "6c3e3dba23e8fadc360aed75ce363ba185c49794",
+    "published_at": "2023-08-10T17:07:50Z"
+  },
+  {
+    "version": "1.81.0",
+    "commit": "6445d93c81ebe42c4cbd7a60712e0b17d9463e97",
+    "published_at": "2023-08-03T18:15:27Z"
+  },
+  {
+    "version": "1.80.2",
+    "commit": "2ccd690cbff1569e4a83d7c43d45101f817401dc",
+    "published_at": "2023-07-27T23:43:45Z"
+  },
+  {
+    "version": "1.80.1",
+    "commit": "74f6148eb9ea00507ec113ec51c489d6ffb4b771",
+    "published_at": "2023-07-13T17:08:30Z"
+  },
+  {
+    "version": "1.80.0",
+    "commit": "660393deaaa6d1996740ff4880f1bad43768c814",
+    "published_at": "2023-07-06T18:01:05Z"
+  },
+  {
+    "version": "1.79.2",
+    "commit": "695af097c7bd098fbf017ce3ac85e09bbc5dda06",
+    "published_at": "2023-06-15T17:01:41Z"
+  },
+  {
+    "version": "1.79.1",
+    "commit": "67fa15cbc7ecfcc164127c5a346c1185596e9dce",
+    "published_at": "2023-06-13T20:03:45Z"
+  },
+  {
+    "version": "1.79.0",
+    "commit": "b380da4ef1ee00e224a15c1d4d9793e27c2b6302",
+    "published_at": "2023-06-08T18:19:42Z"
+  },
+  {
+    "version": "1.78.2",
+    "commit": "b3e4e68a0bc097f0ae7907b217c1119af9e03435",
+    "published_at": "2023-05-12T01:25:34Z"
+  },
+  {
+    "version": "1.78.1",
+    "commit": "6a995c4f4cc2ced6e3237749973982e751cb0bf9",
+    "published_at": "2023-05-09T17:56:22Z"
+  },
+  {
+    "version": "1.78.0",
+    "commit": "252e5463d60e63238250799aef7375787f68b4ee",
+    "published_at": "2023-05-03T22:03:22Z"
+  },
+  {
+    "version": "1.77.3",
+    "commit": "704ed70d4fd1c6bd6342c436f1ede30d1cff4710",
+    "published_at": "2023-04-12T17:21:53Z"
+  },
+  {
+    "version": "1.77.2",
+    "commit": "e344f1f539a80912a0e9357cec841f36ce97a4e2",
+    "published_at": "2023-04-11T17:11:19Z"
+  },
+  {
+    "version": "1.77.1",
+    "commit": "b7886d7461186a5eac768481578c1d7ca80e2d21",
+    "published_at": "2023-04-05T16:19:37Z"
+  },
+  {
+    "version": "1.77.0",
+    "commit": "7f329fe6c66b0f86ae1574c2911b681ad5a45d63",
+    "published_at": "2023-03-30T18:57:19Z"
+  },
+  {
+    "version": "1.76.2",
+    "commit": "ee2b180d582a7f601fa6ecfdad8d9fd269ab1884",
+    "published_at": "2023-03-15T16:03:56Z"
+  },
+  {
+    "version": "1.76.1",
+    "commit": "5e805b79fcb6ba4c2d23712967df89a089da575b",
+    "published_at": "2023-03-09T18:23:30Z"
+  },
+  {
+    "version": "1.76.0",
+    "commit": "92da9481c0904c6adfe372c12da3b7748d74bdcb",
+    "published_at": "2023-03-01T20:01:28Z"
+  },
+  {
+    "version": "1.75.1",
+    "commit": "441438abd1ac652551dbe4d408dfcec8a499b8bf",
+    "published_at": "2023-02-09T19:07:49Z"
+  },
+  {
+    "version": "1.75.0",
+    "commit": "e2816fe719a4026ffa1ee0189dc89bdfdbafb164",
+    "published_at": "2023-02-02T19:50:12Z"
+  },
+  {
+    "version": "1.74.3",
+    "commit": "97dec172d3256f8ca4bfb2143f3f76b503ca0534",
+    "published_at": "2023-01-10T18:08:35Z"
+  },
+  {
+    "version": "1.74.2",
+    "commit": "e8a3071ea4344d9d48ef8a4df2c097372b0c5161",
+    "published_at": "2022-12-20T19:06:11Z"
+  },
+  {
+    "version": "1.72.2",
+    "commit": "d045a5eda657f4d7b676dedbfa7aab8207f8a075",
+    "published_at": "2022-12-15T10:00:23Z"
+  },
+  {
+    "version": "1.74.1",
+    "commit": "1ad8d514439d5077d2b0b7ee64d2ce82a9308e5a",
+    "published_at": "2022-12-15T09:58:35Z"
+  },
+  {
+    "version": "1.74.0",
+    "commit": "5235c6bb189b60b01b1f49062f4ffa42384f8c91",
+    "published_at": "2022-12-07T20:14:22Z"
+  },
+  {
+    "version": "1.73.1",
+    "commit": "6261075646f055b99068d3688932416f2346dd3b",
+    "published_at": "2022-11-09T19:22:33Z"
+  },
+  {
+    "version": "1.73.0",
+    "commit": "8fa188b2b301d36553cbc9ce1b0a146ccb93351f",
+    "published_at": "2022-11-02T20:40:28Z"
+  },
+  {
+    "version": "1.72.1",
+    "commit": "129500ee4c8ab7263461ffe327268ba56b9f210d",
+    "published_at": "2022-10-11T17:19:31Z"
+  },
+  {
+    "version": "1.72.0",
+    "commit": "64bbfbf67ada9953918d72e1df2f4d8e537d340e",
+    "published_at": "2022-10-06T18:14:48Z"
+  },
+  {
+    "version": "1.71.2",
+    "commit": "74b1f979648cc44d385a2286793c226e611f59e7",
+    "published_at": "2022-09-15T18:03:36Z"
+  },
+  {
+    "version": "1.71.1",
+    "commit": "a44493aed3c9ccdec18a4bc00869403736b29c64",
+    "published_at": "2022-09-13T17:54:25Z"
+  },
+  {
+    "version": "1.71.0",
+    "commit": "784b0177c56c607789f9638da7b6bf3230d47a8c",
+    "published_at": "2022-09-01T18:08:15Z"
+  },
+  {
+    "version": "1.70.2",
+    "commit": "e4503b30fc78200f846c62cf8091b76ff5547662",
+    "published_at": "2022-08-17T18:11:27Z"
+  },
+  {
+    "version": "1.70.1",
+    "commit": "6d9b74a70ca9c7733b29f0456fd8195364076dda",
+    "published_at": "2022-08-10T18:03:03Z"
+  },
+  {
+    "version": "1.70.0",
+    "commit": "da76f93349a72022ca4670c1b84860304616aaa2",
+    "published_at": "2022-08-04T17:56:13Z"
+  },
+  {
+    "version": "1.69.2",
+    "commit": "3b889b090b5ad5793f524b5d1d39fda662b96a2a",
+    "published_at": "2022-07-18T20:40:08Z"
+  },
+  {
+    "version": "1.69.1",
+    "commit": "b06ae3b2d2dbfe28bca3134cc6be65935cdfea6a",
+    "published_at": "2022-07-12T17:04:19Z"
+  },
+  {
+    "version": "1.69.0",
+    "commit": "92d25e35d9bf1a6b16f7d0758f25d48ace11e5b9",
+    "published_at": "2022-07-07T18:08:20Z"
+  },
+  {
+    "version": "1.68.1",
+    "commit": "30d9c6cd9483b2cc586687151bcbcd635f373630",
+    "published_at": "2022-06-15T17:53:22Z"
+  },
+  {
+    "version": "1.68.0",
+    "commit": "4af164ea3a06f701fe3e89a2bcbb421d2026b68f",
+    "published_at": "2022-06-09T18:07:27Z"
+  },
+  {
+    "version": "1.67.2",
+    "commit": "c3511e6c69bb39013c4a4b7b9566ec1ca73fc4d5",
+    "published_at": "2022-05-18T18:05:13Z"
+  },
+  {
+    "version": "1.67.1",
+    "commit": "da15b6fd3ef856477bf6f4fb29ba1b7af717770d",
+    "published_at": "2022-05-10T17:37:51Z"
+  },
+  {
+    "version": "1.67.0",
+    "commit": "57fd6d0195bb9b9d1b49f6da5db789060795de47",
+    "published_at": "2022-05-05T18:10:06Z"
+  },
+  {
+    "version": "1.66.2",
+    "commit": "dfd34e8260c270da74b5c2d86d61aee4b6d56977",
+    "published_at": "2022-04-12T17:13:55Z"
+  },
+  {
+    "version": "1.66.1",
+    "commit": "8dfae7a5cd50421d10cd99cb873990460525a898",
+    "published_at": "2022-04-07T17:43:02Z"
+  },
+  {
+    "version": "1.66.0",
+    "commit": "e18005f0f1b33c29e81d732535d8c0e47cafb0b5",
+    "published_at": "2022-03-30T18:08:24Z"
+  },
+  {
+    "version": "1.65.2",
+    "commit": "c722ca6c7eed3d7987c0d5c3df5c45f6b15e77d1",
+    "published_at": "2022-03-10T18:57:31Z"
+  },
+  {
+    "version": "1.65.1",
+    "commit": "8908a9ca0f221f36507231afb39d2d8d1e182702",
+    "published_at": "2022-03-08T18:05:09Z"
+  },
+  {
+    "version": "1.65.0",
+    "commit": "b5205cc8eb4fbaa726835538cd82372cc0222d43",
+    "published_at": "2022-03-03T19:03:26Z"
+  },
+  {
+    "version": "1.64.2",
+    "commit": "f80445acd5a3dadef24aa209168452a3d97cc326",
+    "published_at": "2022-02-10T18:00:09Z"
+  },
+  {
+    "version": "1.64.1",
+    "commit": "d6ee99e4c045a6716e5c653d7da8e9ae6f5a8b03",
+    "published_at": "2022-02-08T18:08:52Z"
+  },
+  {
+    "version": "1.64.0",
+    "commit": "5554b12acf27056905806867f251c859323ff7e9",
+    "published_at": "2022-02-03T19:14:53Z"
+  },
+  {
+    "version": "1.63.2",
+    "commit": "899d46d82c4c95423fb7e10e68eba52050e30ba3",
+    "published_at": "2021-12-16T17:51:28Z"
+  },
+  {
+    "version": "1.63.1",
+    "commit": "fe719cd3e5825bf14e14182fddeb88ee8daf044f",
+    "published_at": "2021-12-14T18:03:19Z"
+  },
+  {
+    "version": "1.63.0",
+    "commit": "7db1a2b88f7557e0a43fec75b6ba7e50b3e9f77e",
+    "published_at": "2021-12-08T21:42:46Z"
+  },
+  {
+    "version": "1.62.3",
+    "commit": "ccbaa2d27e38e5afa3e5c21c1c7bef4657064247",
+    "published_at": "2021-11-18T18:55:14Z"
+  },
+  {
+    "version": "1.62.2",
+    "commit": "3a6960b964327f0e3882ce18fcebd07ed191b316",
+    "published_at": "2021-11-11T23:44:43Z"
+  },
+  {
+    "version": "1.62.1",
+    "commit": "f4af3cbf5a99787542e2a30fe1fd37cd644cc31f",
+    "published_at": "2021-11-09T18:09:53Z"
+  },
+  {
+    "version": "1.62.0",
+    "commit": "b3318bc0524af3d74034b8bb8a64df0ccf35549a",
+    "published_at": "2021-11-04T16:59:47Z"
+  },
+  {
+    "version": "1.61.2",
+    "commit": "6cba118ac49a1b88332f312a8f67186f7f3c1643",
+    "published_at": "2021-10-19T19:04:01Z"
+  },
+  {
+    "version": "1.61.1",
+    "commit": "c13f1abb110fc756f9b3a6f16670df9cd9d4cf63",
+    "published_at": "2021-10-14T18:30:23Z"
+  },
+  {
+    "version": "1.61.0",
+    "commit": "ee8c7def80afc00dd6e593ef12f37756d8f504ea",
+    "published_at": "2021-10-07T21:07:55Z"
+  },
+  {
+    "version": "1.60.2",
+    "commit": "7f6ab5485bbc008386c4386d08766667e155244e",
+    "published_at": "2021-10-04T08:32:56Z"
+  },
+  {
+    "version": "1.60.1",
+    "commit": "83bd43bc519d15e50c4272c6cf5c1479df196a4d",
+    "published_at": "2021-09-14T17:07:11Z"
+  },
+  {
+    "version": "1.60.0",
+    "commit": "e7d7e9a9348e6a8cc8c03f877d39cb72e5dfb1ff",
+    "published_at": "2021-09-02T17:02:56Z"
+  },
+  {
+    "version": "1.59.1",
+    "commit": "3866c3553be8b268c8a7f8c0482c0c0177aa8bfa",
+    "published_at": "2021-08-19T22:46:49Z"
+  },
+  {
+    "version": "1.59.0",
+    "commit": "379476f0e13988d90fab105c5c19e7abc8b1dea8",
+    "published_at": "2021-08-05T17:58:24Z"
+  },
+  {
+    "version": "1.58.2",
+    "commit": "c3f126316369cd610563c75b1b1725e0679adfb3",
+    "published_at": "2021-07-15T16:29:14Z"
+  },
+  {
+    "version": "1.58.1",
+    "commit": "2aeda6b18e13c4f4f9edf6667158a6b8d408874b",
+    "published_at": "2021-07-13T17:08:09Z"
+  },
+  {
+    "version": "1.58.0",
+    "commit": "2d23c42a936db1c7b3b06f918cde29561cc47cd6",
+    "published_at": "2021-07-08T17:58:00Z"
+  },
+  {
+    "version": "1.57.1",
+    "commit": "507ce72a4466fbb27b715c3722558bb15afa9f48",
+    "published_at": "2021-06-17T21:48:30Z"
+  },
+  {
+    "version": "1.57.0",
+    "commit": "b4c1bd0a9b03c749ea011b06c6d2676c8091a70c",
+    "published_at": "2021-06-10T17:42:05Z"
+  },
+  {
+    "version": "1.56.2",
+    "commit": "054a9295330880ed74ceaedda236253b4f39a335",
+    "published_at": "2021-05-13T17:05:13Z"
+  },
+  {
+    "version": "1.56.1",
+    "commit": "e713fe9b05fc24facbec8f34fb1017133858842b",
+    "published_at": "2021-05-11T17:17:10Z"
+  },
+  {
+    "version": "1.56.0",
+    "commit": "cfa2e218100323074ac1948c885448fdf4de2a7f",
+    "published_at": "2021-05-05T21:04:25Z"
+  },
+  {
+    "version": "1.55.2",
+    "commit": "3c4e3df9e89829dce27b7b5c24508306b151f30d",
+    "published_at": "2021-04-13T17:06:06Z"
+  },
+  {
+    "version": "1.55.1",
+    "commit": "08a217c4d27a02a5bcde898fd7981bda5b49391b",
+    "published_at": "2021-04-08T18:25:24Z"
+  },
+  {
+    "version": "1.55.0",
+    "commit": "c185983a683d14c396952dd432459097bc7f757f",
+    "published_at": "2021-03-31T18:05:32Z"
+  },
+  {
+    "version": "1.54.3",
+    "commit": "2b9aebd5354a3629c3aba0a5f5df49f43d6689f8",
+    "published_at": "2021-03-15T21:12:22Z"
+  },
+  {
+    "version": "1.54.2",
+    "commit": "fd6f3bce6709b121a895d042d343d71f317d74e7",
+    "published_at": "2021-03-12T00:06:14Z"
+  },
+  {
+    "version": "1.54.1",
+    "commit": "f30a9b73e8ffc278e71575118b6bf568f04587c8",
+    "published_at": "2021-03-05T00:16:33Z"
+  },
+  {
+    "version": "1.54.0",
+    "commit": "42e27fe5cdc58539dad9867970326a297eb8cacf",
+    "published_at": "2021-03-04T18:22:34Z"
+  },
+  {
+    "version": "1.53.2",
+    "commit": "622cb03f7e070a9670c94bae1a45d78d7181fbd4",
+    "published_at": "2021-02-11T20:56:47Z"
+  },
+  {
+    "version": "1.53.1",
+    "commit": "5d424b828ada08e1eb9f95d6cb41120234ef57c7",
+    "published_at": "2021-02-09T18:20:49Z"
+  },
+  {
+    "version": "1.53.0",
+    "commit": "8490d3dde47c57ba65ec40dd192d014fd2113496",
+    "published_at": "2021-02-04T17:41:43Z"
+  },
+  {
+    "version": "1.52.1",
+    "commit": "ea3859d4ba2f3e577a159bc91e3074c5d85c0523",
+    "published_at": "2020-12-16T23:39:07Z"
+  },
+  {
+    "version": "1.52.0",
+    "commit": "940b5f4bb5fa47866a54529ed759d95d09ee80be",
+    "published_at": "2020-12-11T11:50:07Z"
+  },
+  {
+    "version": "1.51.1",
+    "commit": "e5a624b788d92b8d34d1392e4c4d9789406efe8f",
+    "published_at": "2020-11-11T20:31:47Z"
+  },
+  {
+    "version": "1.51.0",
+    "commit": "fcac248b077b55bae4ba5bab613fd6e9156c2f0c",
+    "published_at": "2020-11-06T09:59:02Z"
+  },
+  {
+    "version": "1.50.1",
+    "commit": "d2e414d9e4239a252d1ab117bd7067f125afd80a",
+    "published_at": "2020-10-15T06:42:47Z"
+  },
+  {
+    "version": "1.50.0",
+    "commit": "93c2f0fbf16c5a4b10e4d5f89737d9c2c25488a3",
+    "published_at": "2020-10-08T17:44:24Z"
+  },
+  {
+    "version": "1.49.3",
+    "commit": "2af051012b66169dde0c4dfae3f5ef48f787ff69",
+    "published_at": "2020-10-02T20:02:49Z"
+  },
+  {
+    "version": "1.49.2",
+    "commit": "44f17daa51b1c87f666f9fc28047509297b8e692",
+    "published_at": "2020-09-24T22:33:50Z"
+  },
+  {
+    "version": "1.49.1",
+    "commit": "58bb7b2331731bf72587010e943852e13e6fd3cf",
+    "published_at": "2020-09-17T22:56:09Z"
+  },
+  {
+    "version": "1.49.0",
+    "commit": "e790b931385d72cf5669fcefc51cdf65990efa5d",
+    "published_at": "2020-09-10T19:03:28Z"
+  },
+  {
+    "version": "1.48.2",
+    "commit": "a0479759d6e9ea56afa657e454193f72aef85bd0",
+    "published_at": "2020-08-25T18:00:32Z"
+  },
+  {
+    "version": "1.48.1",
+    "commit": "3dd905126b34dcd4de81fa624eb3a8cbe7485f13",
+    "published_at": "2020-08-20T18:33:31Z"
+  },
+  {
+    "version": "1.48.0",
+    "commit": "db40434f562994116e5b21c24015a2e40b2504e6",
+    "published_at": "2020-08-13T18:31:13Z"
+  },
+  {
+    "version": "1.47.3",
+    "commit": "91899dcef7b8110878ea59626991a18c8a6a1b3e",
+    "published_at": "2020-07-27T19:08:02Z"
+  },
+  {
+    "version": "1.47.2",
+    "commit": "17299e413d5590b14ab0340ea477cdd86ff13daf",
+    "published_at": "2020-07-16T21:07:33Z"
+  },
+  {
+    "version": "1.47.1",
+    "commit": "485c41f9460bdb830c4da12c102daff275415b53",
+    "published_at": "2020-07-14T17:46:29Z"
+  },
+  {
+    "version": "1.47.0",
+    "commit": "d5e9aa0227e057a60c82568bf31c04730dc15dcd",
+    "published_at": "2020-07-09T20:08:19Z"
+  },
+  {
+    "version": "1.46.0",
+    "commit": "a5d1cc28bb5da32ec67e86cc50f84c67cc690321",
+    "published_at": "2020-06-19T06:58:40Z"
+  },
+  {
+    "version": "1.46.1",
+    "commit": "cd9ea6488829f560dc949a8b2fb789f3cdc05f5d",
+    "published_at": "2020-06-18T17:33:17Z"
+  },
+  {
+    "version": "1.45.1",
+    "commit": "5763d909d5f12fe19f215cbfdd29a91c0fa9208a",
+    "published_at": "2020-06-05T12:21:25Z"
+  },
+  {
+    "version": "1.45.0",
+    "commit": "d69a79b73808559a91206d73d7717ff5f798f23c",
+    "published_at": "2020-06-05T12:15:45Z"
+  },
+  {
+    "version": "1.39.2",
+    "commit": "6ab598523be7a800d7f3eb4d92d7ab9a66069390",
+    "published_at": "2019-10-24T12:52:12Z"
+  },
+  {
+    "version": "1.39.1",
+    "commit": "88f15d17dca836346e787762685a40bb5cce75a8",
+    "published_at": "2019-10-24T12:51:44Z"
+  },
+  {
+    "version": "1.39.0",
+    "commit": "9df03c6d6ce97c6645c5846f6dfa2a6a7d276515",
+    "published_at": "2019-10-24T12:50:45Z"
+  }
+]

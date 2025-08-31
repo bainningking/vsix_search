@@ -1,0 +1,31 @@
+[project]
+name = "vsix-search"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Bain", email = "bainningking@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi==0.116.1",
+    "httpx==0.28.1",
+    "jinja2==3.1.6",
+    "python-dotenv==1.0.1",
+    "python-multipart==0.0.20",
+    "requests>=2.32.5",
+    "uvicorn==0.35.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[[tool.uv.index]]
+name = "tsinghua"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[[tool.uv.index]]
+name = "aliyun"
+url = "https://mirrors.aliyun.com/pypi/simple/"

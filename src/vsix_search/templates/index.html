@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VSCode 插件查询工具</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<style>
+.vscode-list-modern {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 32px;
+}
+.vscode-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 24px #2563eb22;
+    padding: 0;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
+    border: 1.5px solid #e5e7eb;
+    position: relative;
+}
+.vscode-card:hover {
+    box-shadow: 0 8px 32px #2563eb33;
+    transform: translateY(-2px) scale(1.01);
+    border-color: #2563eb;
+}
+.vscode-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 32px 18px 32px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #222;
+}
+.vscode-version {
+    font-size: 22px;
+    font-weight: bold;
+    color: #2563eb;
+    letter-spacing: 1px;
+}
+.vscode-date {
+    color: #888;
+    font-size: 16px;
+    margin-left: 18px;
+}
+.vscode-commit {
+    color: #aaa;
+    font-size: 15px;
+    margin-left: 18px;
+    font-family: monospace;
+}
+.vscode-download-btn {
+    background: #f3f4f6;
+    color: #2563eb;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px #2563eb11;
+    border: 1px solid #2563eb33;
+    transition: background 0.2s;
+}
+.vscode-download-btn:hover {
+    background: #2563eb;
+    color: #fff;
+}
+.download-options-modern {
+    background: #f9fafb;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 2px 8px #2563eb11;
+    padding: 18px 32px 24px 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    border-top: 1px solid #e5e7eb;
+}
+.download-btn-group {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+.modern-btn {
+    display: flex;
+    align-items: center;
+    color: #fff;
+    background: linear-gradient(90deg, #2563eb 0%, #1e40af 100%);
+    border-radius: 8px;
+    padding: 10px 28px;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 500;
+    box-shadow: 0 2px 8px #2563eb22;
+    border: none;
+    transition: background 0.2s, box-shadow 0.2s;
+    height: 44px;
+    margin-bottom: 6px;
+}
+.modern-btn:hover {
+    background: linear-gradient(90deg, #1e40af 0%, #2563eb 100%);
+    box-shadow: 0 4px 16px #2563eb33;
+}
+</style>
+</head>
+
+    <div style="display: flex; min-height: 90vh;">
+        <!-- 左侧tab栏 -->
+        <div style="width: 220px; background: #f3f4f6; border-right: 1.5px solid #e5e7eb; padding-top: 32px;">
+            <div id="tab-vscode-plugins" class="tab-item{% if tab != 'vscode-download' %} active{% endif %}" onclick="switchTab('vscode-plugins')" style="padding: 18px 0; text-align: center; font-size: 20px; cursor: pointer; border-radius: 0 16px 16px 0; margin-bottom: 12px;">VSCode插件下载</div>
+            <div id="tab-vscode-download" class="tab-item{% if tab == 'vscode-download' %} active{% endif %}" onclick="switchTab('vscode-download')" style="padding: 18px 0; text-align: center; font-size: 20px; cursor: pointer; border-radius: 0 16px 16px 0; margin-bottom: 12px;">VSCode下载</div>
+        </div>
+        <!-- 右侧内容区 -->
+        <div style="flex: 1; padding: 32px 40px; position: relative;">
+            <div id="tab-content-vscode-plugins" {% if tab == 'vscode-download' %}style="display:none;"{% endif %}>
+                <h1>VSCode 插件查询工具</h1>
+                <form method="get" action="/" class="search-form" style="display: flex; justify-content: center; align-items: center; min-height: 10vh; margin-bottom: 24px;">
+                    <div class="search-bar" style="display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 16px;">
+                        <input type="text" name="keyword" placeholder="🔍 输入关键字搜索插件" value="{{ keyword or '' }}" autofocus style="width: 420px; height: 54px; font-size: 22px; border-radius: 10px; border: 1.5px solid #bbb; padding: 0 18px;">
+                        <button type="submit" style="height: 54px; font-size: 22px; border-radius: 10px; padding: 0 32px; background: #2563eb; color: #fff; border: none; cursor: pointer;">查询</button>
+                    </div>
+                </form>
+                {% if results and results['items'] %}
+                    <div class="plugin-grid">
+                    {% for ext in results['items'] %}
+                        {% if loop.index0 % 3 == 0 %}<div class="plugin-row">{% endif %}
+                        <div class="plugin-item" style="position: relative; min-height: 320px; padding-bottom: 0;">
+                            <div class="plugin-header">
+                                {% if ext.icon %}<img src="{{ ext.icon }}" alt="icon" class="plugin-icon">{% endif %}
+                                <div class="plugin-title">
+                                    <a href="{{ ext.url }}" target="_blank" title="{{ ext.name }}">
+                                        <b>
+                                        {% if ext.name and ext.name|length > 18 %}
+                                            {{ ext.name[:18] }}...
+                                        {% else %}
+                                            {{ ext.name }}
+                                        {% endif %}
+                                        </b>
+                                    </a>
+                                    <span class="plugin-publisher">by {{ ext.publisher }}</span>
+                                </div>
+                            </div>
+                            <div class="plugin-desc" title="{{ ext.shortDescription }}" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 66px; max-height: 66px; line-height: 22px; margin-bottom: 0;">
+                                {{ ext.shortDescription }}
+                            </div>
+                            <div class="plugin-footer" style="position: absolute; left: 20px; right: 20px; bottom: 0; padding-bottom: 16px; display: flex; flex-direction: column; justify-content: flex-end; background: transparent;">
+                                <div class="plugin-meta" style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; margin-bottom: 8px;">
+                                    <span style="text-align: left;">插件评分: {% if ext.rating is not none %}{{ '%.1f'|format(ext.rating|float) }}{% else %}无{% endif %} ⭐</span>
+                                    <span style="text-align: right;">安装数量: {{ ext.installCount|format_install_count }}</span>
+                                </div>
+                                <div class="plugin-meta" style="margin-bottom: 12px; text-align: center;">
+                                    <span>更新时间: {{ ext.lastUpdated[:10] if ext.lastUpdated else '' }}</span>
+                                </div>
+                                <div class="plugin-actions" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px;">
+                                    <a class="plugin-btn" href="{{ ext.url }}" target="_blank" style="flex: 1; text-align: center; margin-left: 0; margin-right: 0; padding: 4px 0; border-radius: 6px; background: #f3f4f6; color: #2563eb; text-decoration: none; border: 1px solid #2563eb; font-size: 15px;">官方网站</a>
+                                    <a class="plugin-btn" href="#" onclick="showVersionDialog({{ loop.index0 }})" style="flex: 1; text-align: center; margin-left: 0; margin-right: 0; padding: 4px 0; border-radius: 6px; background: #f3f4f6; color: #2563eb; text-decoration: none; border: 1px solid #2563eb; font-size: 15px;">历史版本</a>
+                                    <a class="plugin-btn" href="https://marketplace.visualstudio.com/_apis/public/gallery/publishers/{{ ext.publisher }}/vsextensions/{{ ext.extensionName }}/{{ ext.version }}/vspackage" target="_blank" style="flex: 1; text-align: center; margin-left: 0; margin-right: 0; padding: 4px 0; border-radius: 6px; background: #f3f4f6; color: #2563eb; text-decoration: none; border: 1px solid #2563eb; font-size: 15px;">最新版本</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% if loop.index0 % 3 == 2 or loop.last %}</div>{% endif %}
+                    {% endfor %}
+                    </div>
+                    <div class="pagination-bar" style="display: flex; justify-content: space-between; align-items: center;">
+                        {% set total_pages = (results['total'] // results['page_size']) + (1 if results['total'] % results['page_size'] else 0) %}
+                        <div>
+                            {% if total_pages > 1 %}
+                                <div class="pagination" style="display: inline-block;">
+                                    {% if results['page'] > 1 %}
+                                        <a class="page-btn" href="/?keyword={{ keyword }}&page={{ results['page'] - 1 }}&page_size={{ results['page_size'] }}">上一页</a>
+                                    {% endif %}
+                                    <span class="page-info">第 {{ results['page'] }} / {{ total_pages }} 页</span>
+                                    {% if results['page'] < total_pages %}
+                                        <a class="page-btn" href="/?keyword={{ keyword }}&page={{ results['page'] + 1 }}&page_size={{ results['page_size'] }}">下一页</a>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="page-size-select" style="display: inline-block;">
+                            <form method="get" action="/" style="margin: 0;">
+                                <input type="hidden" name="keyword" value="{{ keyword }}">
+                                <input type="hidden" name="page" value="{{ results['page'] }}">
+                                <label for="page_size">每页显示：</label>
+                                <select name="page_size" id="page_size" onchange="this.form.submit()">
+                                    {% for size in [3, 6, 9, 12, 15, 18, 21, 24, 27, 30] %}
+                                        <option value="{{ size }}" {% if (page_size is defined and page_size == size) or (page_size is not defined and size == 9) %}selected{% endif %}>{{ size }}</option>
+                                    {% endfor %}
+                                </select> 条
+                            </form>
+                        </div>
+                    </div>
+                {% elif keyword %}
+                    <div class="no-result">未找到相关插件。</div>
+                {% endif %}
+            </div>
+            <div id="tab-content-vscode-download" {% if tab == 'vscode-download' %}style=""{% else %}style="display:none;"{% endif %}>
+                <h1>VSCode下载</h1>
+                <div>
+                    {% if vscode_versions %}
+                    <div class="vscode-list-modern">
+                        <div class="vscode-card-header" style="background:#f3f4f6; border-radius:10px 10px 0 0; font-size:16px; font-weight:600; color:#2563eb; padding:12px 32px; display:flex; align-items:center; justify-content:space-between; margin-bottom:2px;">
+                            <div style="flex:1;">版本号</div>
+                            <div style="flex:1;">发行时间</div>
+                            <div style="flex:1;">commit_id</div>
+                            <div style="flex:1; text-align:right;">下载</div>
+                        </div>
+                        {% for v in vscode_versions %}
+                        <div class="vscode-card" onclick="toggleDownloadOptions({{ loop.index0 }})">
+                            <div class="vscode-card-header" style="background:transparent;">
+                                <div class="vscode-version" style="flex:1;">{{ v.version }}</div>
+                                <div class="vscode-date" style="flex:1;">{{ v.published_at[:10] if v.published_at else '' }}</div>
+                                <div class="vscode-commit" style="flex:1;">{% if v.commit %}{{ v.commit[:10] }}{% else %}-{% endif %}</div>
+                                <div class="vscode-download-btn" style="flex:1; justify-content:flex-end;">
+                                    <span style="margin-right:2.5em;">下载选项</span>
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;"><path d="M7 10l5 5 5-5" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
+                            </div>
+                            <div id="download-options-{{ loop.index0 }}" class="download-options-modern" style="display:none;">
+                                <div class="download-btn-group">
+                                    <a href="https://update.code.visualstudio.com/{{ v.version }}/win32-x64-archive/stable" target="_blank" class="modern-btn">便携版下载</a>
+                                    <a href="https://update.code.visualstudio.com/{{ v.version }}/win32-x64-user/stable" target="_blank" class="modern-btn">安装版下载</a>
+                                    {% if v.commit %}
+                                    <a href="https://update.code.visualstudio.com/commit:{{ v.commit }}/server-linux-x64/stable" target="_blank" class="modern-btn">Linux远程Server下载</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="pagination-bar" style="display: flex; justify-content: space-between; align-items: center;">
+                        {% set total_pages = (vscode_total // vscode_page_size) + (1 if vscode_total % vscode_page_size else 0) %}
+                        <div>
+                            {% if total_pages > 1 %}
+                                <div class="pagination" style="display: inline-block;">
+                                    {% if vscode_page > 1 %}
+                                        <a class="page-btn" href="/?tab=vscode-download&vscode_page={{ vscode_page - 1 }}&vscode_page_size={{ vscode_page_size }}" style="margin-right:8px;">上一页</a>
+                                    {% endif %}
+                                    <span class="page-info">第 {{ vscode_page }} / {{ total_pages }} 页</span>
+                                    {% if vscode_page < total_pages %}
+                                        <a class="page-btn" href="/?tab=vscode-download&vscode_page={{ vscode_page + 1 }}&vscode_page_size={{ vscode_page_size }}" style="margin-left:8px;">下一页</a>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="page-size-select" style="display: inline-block;">
+                            <form method="get" action="/" style="margin: 0;">
+                                <input type="hidden" name="tab" value="vscode-download">
+                                <input type="hidden" name="vscode_page" value="{{ vscode_page }}">
+                                <label for="vscode_page_size">每页显示：</label>
+                                <select name="vscode_page_size" id="vscode_page_size" onchange="this.form.submit()">
+                                    {% for size in [10, 20, 30, 40, 50] %}
+                                        <option value="{{ size }}" {% if (vscode_page_size is defined and vscode_page_size == size) or (vscode_page_size is not defined and size == 20) %}selected{% endif %}>{{ size }}</option>
+                                    {% endfor %}
+                                </select> 条
+                            </form>
+                        </div>
+                    </div>
+                    {% else %}
+                        <div class="no-result">未找到可下载的VSCode版本。</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- 历史版本弹窗 -->
+<div id="version-dialog" style="display:none; position:fixed; left:0; top:0; width:100vw; height:100vh; background:rgba(0,0,0,0.25); z-index:9999; align-items:center; justify-content:center;"></div>
+<script>
+function toggleDownloadOptions(idx) {
+    var el = document.getElementById('download-options-' + idx);
+    if (el.style.display === 'none' || el.style.display === '') {
+        el.style.display = 'block';
+    } else {
+        el.style.display = 'none';
+    }
+}
+{% if results and results['items'] %}
+const allExtensions = {{ results['items']|tojson }};
+{% else %}
+const allExtensions = [];
+{% endif %}
+function showVersionDialog(idx) {
+    const ext = allExtensions[idx];
+    fetch(`/api/extension_versions?publisher=${encodeURIComponent(ext.publisher)}&extensionName=${encodeURIComponent(ext.extensionName)}`)
+        .then(resp => resp.json())
+        .then(data => {
+            const extData = (data.items && data.items[0]) ? data.items[0] : null;
+            window._lastVersionData = extData; // 缓存本次结果
+            const versions = extData && extData.all_versions ? extData.all_versions : [];
+            // 只保留不同版本（去重，按version字段）
+            const versionMap = {};
+            versions.forEach((v, vi) => {
+                if (!versionMap[v.version]) {
+                    versionMap[v.version] = [];
+                }
+                versionMap[v.version].push({
+                    lastUpdated: v.lastUpdated,
+                    targetPlatform: v.targetPlatform
+                });
+            });
+            let html = '<div style="background:#fff;padding:24px 32px;border-radius:10px;max-width:420px;min-width:320px;box-shadow:0 4px 24px #0002;position:relative;margin:60px auto;">';
+            html += '<h3 style="margin-top:0;">选择版本</h3>';
+            html += '<div style="max-height:340px;overflow-y:auto;">';
+            Object.keys(versionMap).forEach((ver, i) => {
+                // 取第一个lastUpdated
+                let date = versionMap[ver][0].lastUpdated ? versionMap[ver][0].lastUpdated.slice(0,10) : '';
+                html += `<div style=\"margin-bottom:8px; display:flex; align-items:center; justify-content:space-between;\"><div><b>${ver}</b> <span style=\"color:#888;\">${date}</span></div><button style=\"margin-left:8px;\" onclick=\"showPlatformDialog2_dynamic('${ext.publisher}','${ext.extensionName}','${ver.replace(/'/g, "\\'")}')\">选择</button></div>`;
+            });
+            html += '</div>';
+            html += '<button style="margin-top:16px;" onclick="closeDialog()">关闭</button>';
+            html += '</div>';
+            document.getElementById('version-dialog').innerHTML = html;
+            document.getElementById('version-dialog').style.display = 'flex';
+        })
+        .catch(() => {
+            alert('获取历史版本失败');
+        });
+}
+// 新的二次选择平台逻辑，复用缓存
+function showPlatformDialog2_dynamic(publisher, extensionName, version) {
+    const ext = window._lastVersionData;
+    if (!ext) return;
+    const platforms = ext.all_versions.filter(v => v.version === version).map(v => v.targetPlatform).filter(Boolean);
+    let allPlatforms = [];
+    platforms.forEach(tp => {
+        if (tp) {
+            tp.split(',').forEach(p => {
+                if (p && allPlatforms.indexOf(p) === -1) allPlatforms.push(p);
+            });
+        }
+    });
+    if (allPlatforms.length === 0) {
+        // 没有平台，直接下载
+        const url = `https://marketplace.visualstudio.com/_apis/public/gallery/publishers/${publisher}/vsextensions/${extensionName}/${version}/vspackage`;
+        window.open(url, '_blank');
+        closeDialog();
+        return;
+    }
+    if (allPlatforms.length === 1) {
+        // 只有一个平台，直接下载
+        const url = `https://marketplace.visualstudio.com/_apis/public/gallery/publishers/${publisher}/vsextensions/${extensionName}/${version}/vspackage?targetPlatform=${allPlatforms[0]}`;
+        window.open(url, '_blank');
+        closeDialog();
+        return;
+    }
+    // 多平台，弹出平台选择
+    let html = '<div style="background:#fff;padding:24px 32px;border-radius:10px;max-width:420px;min-width:320px;box-shadow:0 4px 24px #0002;position:relative;margin:60px auto;">';
+    html += `<h3 style=\"margin-top:0;\">选择平台 - ${version}</h3>`;
+    html += '<div style="margin-bottom:12px;">请选择平台：</div>';
+    allPlatforms.forEach(tp => {
+        const url = `https://marketplace.visualstudio.com/_apis/public/gallery/publishers/${publisher}/vsextensions/${extensionName}/${version}/vspackage?targetPlatform=${tp}`;
+        html += `<div style=\"margin-bottom:8px;\"><a href=\"${url}\" target=\"_blank\">${tp}</a></div>`;
+    });
+    html += '<button style="margin-top:16px;" onclick="closeDialog()">关闭</button>';
+    html += '</div>';
+    document.getElementById('version-dialog').innerHTML = html;
+}
+function showPlatformDialog(extIdx, verIdx) {
+    const ext = allExtensions[extIdx];
+    const v = ext.all_versions[verIdx];
+    let html = '<div style="background:#fff;padding:24px 32px;border-radius:10px;max-width:420px;min-width:320px;box-shadow:0 4px 24px #0002;position:relative;margin:60px auto;">';
+    html += `<h3 style=\"margin-top:0;\">选择平台 - ${v.version}</h3>`;
+    let platforms = v.targetPlatform ? v.targetPlatform.split(',') : ['universal'];
+    platforms.forEach(tp => {
+        const url = `https://marketplace.visualstudio.com/_apis/public/gallery/publishers/${ext.publisher}/vsextensions/${ext.extensionName}/${v.version}/vspackage?targetPlatform=${tp}`;
+        html += `<div style=\"margin-bottom:8px;\"><a href=\"${url}\" target=\"_blank\">${tp}</a></div>`;
+    });
+    html += '<button style="margin-top:16px;" onclick="closeDialog()">关闭</button>';
+    html += '</div>';
+    document.getElementById('version-dialog').innerHTML = html;
+}
+function closeDialog() {
+    document.getElementById('version-dialog').style.display = 'none';
+}
+// tab切换逻辑
+function switchTab(tab) {
+    const url = new URL(window.location.href);
+    if(tab === 'vscode-plugins') {
+        url.searchParams.set('tab', 'vscode-plugins');
+        url.searchParams.delete('vscode_page');
+        url.searchParams.delete('vscode_page_size');
+        url.searchParams.delete('keyword');
+        url.searchParams.delete('page');
+        url.searchParams.delete('page_size');
+        window.location.href = url.toString();
+    } else {
+        url.searchParams.set('tab', 'vscode-download');
+        url.searchParams.set('vscode_page', '1');
+        url.searchParams.set('vscode_page_size', '20');
+        url.searchParams.delete('keyword');
+        url.searchParams.delete('page');
+        url.searchParams.delete('page_size');
+        window.location.href = url.toString();
+    }
+}
+</script>
+{# Jinja2 filter for install count formatting #}
+{% macro format_install_count(count) %}
+    {%- set count = count|float -%}
+    {%- if count >= 1e9 -%}{{ (count/1e9)|round(1, 'floor') }}b
+    {%- elif count >= 1e6 -%}{{ (count/1e6)|round(1, 'floor') }}m
+    {%- elif count >= 1e3 -%}{{ (count/1e3)|round(1, 'floor') }}k
+    {%- else -%}{{ count|int }}
+    {%- endif -%}
+{% endmacro %}
+</body>
+</html>
